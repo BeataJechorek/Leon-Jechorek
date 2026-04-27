@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leon Jęchorek</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f7f9fc;color:#1a2340;min-height:100vh}
+
+/* TOP NAV */
+header{background:#fff;border-bottom:1px solid #e2e8f4;padding:0 40px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo-area{display:flex;align-items:center;gap:12px}
+.av-sm{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.logo-name{font-size:15px;font-weight:700;color:#1a2340}
+.logo-sub{font-size:12px;color:#94a3b8;margin-left:4px}
+nav{display:flex;gap:2px}
+.tab{padding:7px 14px;font-size:13px;cursor:pointer;border:none;background:transparent;color:#64748b;border-radius:8px;transition:all .15s;font-weight:500}
+.tab:hover{background:#f0f4ff;color:#1a2340}
+.tab.active{background:#eff4ff;color:#2563eb;font-weight:600}
+
+/* LAYOUT */
+main{max-width:900px;margin:0 auto;padding:40px 40px 80px}
+.page{display:none;animation:fadeIn .18s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* HERO BANNER */
+.hero{background:linear-gradient(120deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);border-radius:20px;padding:40px 44px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;overflow:hidden;position:relative}
+.hero::after{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-left{position:relative;z-index:1}
+.hero-name{font-size:30px;font-weight:800;color:#fff;margin-bottom:5px;letter-spacing:-.5px}
+.hero-sub{font-size:14px;color:#93c5fd;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px)}
+.tag.g{background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.tag.a{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.4);color:#fcd34d}
+.hero-av{width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;flex-shrink:0;position:relative;z-index:1}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.stat{background:#fff;border:1px solid #e2e8f4;border-radius:14px;padding:18px 16px;text-align:center;transition:box-shadow .15s}
+.stat:hover{box-shadow:0 4px 16px rgba(37,99,235,.08)}
+.stat-n{font-size:24px;font-weight:800;color:#2563eb}
+.stat-l{font-size:11px;color:#94a3b8;margin-top:4px;line-height:1.4}
+
+/* SECTION TITLE */
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+.sec-line{flex:1;height:1px;background:#e2e8f4}
+.sec-label{font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* CARDS */
+.card{background:#fff;border:1px solid #e2e8f4;border-radius:14px;padding:18px 22px;margin-bottom:10px;transition:all .15s}
+.card:hover{border-color:#93c5fd;box-shadow:0 2px 12px rgba(37,99,235,.07)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.ct{font-size:14px;font-weight:700;color:#1a2340}
+.cd{font-size:11px;color:#2563eb;white-space:nowrap;flex-shrink:0;background:#eff4ff;padding:3px 9px;border-radius:6px;font-weight:600}
+.cr{font-size:12px;color:#3b82f6;margin-bottom:7px;font-weight:500}
+.cp{font-size:13px;color:#64748b;line-height:1.7}
+a.cl{font-size:12px;color:#2563eb;text-decoration:none;margin-top:8px;display:inline-flex;align-items:center;gap:3px;font-weight:500}
+a.cl:hover{text-decoration:underline}
+
+/* HIGHLIGHT CARDS */
+.hcard{background:linear-gradient(135deg,#eff4ff,#e0eaff);border:1px solid #bfcfff;border-radius:14px;padding:20px 24px;margin-bottom:10px;display:flex;gap:16px;align-items:flex-start}
+.hcard-icon{width:38px;height:38px;border-radius:10px;background:#2563eb;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.hcard .ct{color:#1e3a8a}
+.hcard .cp{color:#3b5bdb;margin-top:4px}
+
+/* PAGE HEADER */
+.pg-header{margin-bottom:28px}
+.pg-title{font-size:24px;font-weight:800;color:#1a2340;margin-bottom:3px}
+.pg-sub{font-size:13px;color:#94a3b8}
+
+/* SKILLS */
+.sg{margin-bottom:22px}
+.sgt{font-size:13px;font-weight:700;color:#1a2340;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sgt::before{content:'';display:block;width:4px;height:14px;background:#2563eb;border-radius:2px}
+.st{display:flex;flex-wrap:wrap;gap:7px}
+.stag{font-size:12px;padding:6px 14px;border-radius:20px;background:#f0f4ff;border:1px solid #dce6f7;color:#3b5bdb;font-weight:500}
+
+/* LANG */
+.lr{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #f0f4ff}
+.lr:last-child{border-bottom:none}
+.ln{font-size:13px;font-weight:700;color:#1a2340;width:72px;flex-shrink:0}
+.ll{font-size:12px;color:#64748b;flex:1}
+.ld{display:flex;gap:5px}
+.dot{width:11px;height:11px;border-radius:50%;background:#e2e8f4}
+.dot.on{background:#2563eb}
+
+/* AWARDS */
+.ai{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #f0f4ff;align-items:flex-start}
+.ai:last-child{border-bottom:none}
+.med{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+.gld{background:#fefce8;color:#b45309;border:1.5px solid #fde68a}
+.slv{background:#f8fafc;color:#475569;border:1.5px solid #cbd5e1}
+.brz{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa}
+.at{font-size:13px;color:#334155;line-height:1.5;font-weight:500}
+.ay{font-size:11px;color:#94a3b8;margin-top:2px}
+
+/* ATHLETICS */
+.bbx{background:linear-gradient(120deg,#eff4ff,#dbeafe);border:1px solid #93c5fd;border-radius:16px;padding:24px 28px;margin-bottom:22px;display:flex;align-items:center;gap:20px}
+.bbx-icon{font-size:36px;flex-shrink:0}
+.bbx h3{font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:3px}
+.bbx p{font-size:13px;color:#3b82f6;font-weight:500}
+
+/* CONTACT */
+.ccard{background:#fff;border:1px solid #e2e8f4;border-radius:16px;padding:6px 24px;max-width:480px}
+.crow{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #f0f4ff}
+.crow:last-child{border-bottom:none}
+.cico{width:38px;height:38px;background:#eff4ff;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.clb{font-size:10px;color:#94a3b8;margin-bottom:2px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.clv{font-size:14px;font-weight:600;color:#1a2340}
+
+.prose{font-size:13px;color:#64748b;line-height:1.8;margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="av-sm">LJ</div>
+    <span class="logo-name">Leon Jęchorek</span>
+    <span class="logo-sub">· IB 2027</span>
+  </div>
+  <nav>
+    <button class="tab active" onclick="show('home',this)">Home</button>
+    <button class="tab" onclick="show('about',this)">About</button>
+    <button class="tab" onclick="show('experience',this)">Experience</button>
+    <button class="tab" onclick="show('skills',this)">Skills</button>
+    <button class="tab" onclick="show('athletics',this)">Athletics</button>
+    <button class="tab" onclick="show('contact',this)">Contact</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-name">Leon Jęchorek</div>
+      <div class="hero-sub">IB Diploma Student &middot; Poznań, Poland &middot; Class of 2027</div>
+      <div class="tags">
+        <span class="tag">Economics HL</span>
+        <span class="tag">Biology HL</span>
+        <span class="tag">Chemistry HL</span>
+        <span class="tag g">Basketball U17M</span>
+        <span class="tag a">MUN Leader</span>
+      </div>
+    </div>
+    <div class="hero-av">LJ</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">8+</div><div class="stat-l">Years of basketball</div></div>
+    <div class="stat"><div class="stat-n">5+</div><div class="stat-l">MUN conferences</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Languages</div></div>
+    <div class="stat"><div class="stat-n">2027</div><div class="stat-l">IB graduation</div></div>
+  </div>
+
+  <div class="sec"><div class="sec-label">About me</div><div class="sec-line"></div></div>
+  <p class="prose">I'm an IB Diploma student at General Zamoyska &amp; Helena Modrzejewska High School in Poznań — one of the top-ranked schools in the Wielkopolska region. My academic passions span economics, biology, and chemistry, and I love exploring how these fields connect to real-world problems in policy, geopolitics, and sport science.</p>
+  <p class="prose">Outside the classroom I lead teams, organize conferences, compete on the basketball court, and volunteer in my community. I believe in learning by doing — and by taking on challenges that push me to grow.</p>
+
+  <div class="sec"><div class="sec-label">Top highlights</div><div class="sec-line"></div></div>
+  <div class="hcard"><div class="hcard-icon">🎯</div><div><div class="ct">Deputy Secretary-General – PozMUN 2027</div><p class="cp">Co-managing an international MUN conference — logistics, team leadership, stakeholder engagement.</p></div></div>
+  <div class="hcard"><div class="hcard-icon">🏆</div><div><div class="ct">Best Speaker – RaszMUN 2025, EU Committee</div><p class="cp">Recognized for outstanding delegate performance at a national-level MUN conference in Warsaw.</p></div></div>
+  <div class="hcard"><div class="hcard-icon">🏀</div><div><div class="ct">1st Place – Points Scored, U17M Junior League 2026</div><p class="cp">Top scorer in the Wielkopolska region and 3rd across Wielkopolska &amp; Zachodniopomorskie.</p></div></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+  <div class="pg-header"><div class="pg-title">About me</div><div class="pg-sub">Education &amp; background</div></div>
+  <div class="sec"><div class="sec-label">Education</div><div class="sec-line"></div></div>
+  <div class="card">
+    <div class="ch"><div><div class="ct">High School No. 2 – General Zamoyska &amp; Helena Modrzejewska</div><div class="cr">International Baccalaureate Diploma Programme</div></div><div class="cd">2023–2027</div></div>
+    <p class="cp">Top 2-ranked school in the Wielkopolska Region.<br><br>
+    <strong style="color:#1a2340">Higher Levels:</strong> Economics · Biology · Chemistry<br>
+    <strong style="color:#1a2340">Standard Levels:</strong> English A Lit · Math AA · French ab initio<br><br>
+    <strong style="color:#1a2340">CAS:</strong> Digital art · Community service · Competitive basketball</p>
+  </div>
+  <div class="card">
+    <div class="ch"><div><div class="ct">Nichols Middle School</div><div class="cr">Evanston, Illinois, USA</div></div><div class="cd">2021–2022</div></div>
+    <p class="cp">Exchange year in the United States — building English fluency and cross-cultural experience.</p>
+  </div>
+  <div class="sec"><div class="sec-label">Interests</div><div class="sec-line"></div></div>
+  <p class="prose">I'm drawn to interdisciplinary thinking — the intersections between economic policy, geopolitics, life sciences, and sport performance. Model United Nations sharpened my understanding of international relations, while my HL coursework keeps me grounded in both quantitative and scientific reasoning.</p>
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience" class="page">
+  <div class="pg-header"><div class="pg-title">Experience</div><div class="pg-sub">Leadership, conferences &amp; community</div></div>
+  <div class="sec"><div class="sec-label">Leadership &amp; Conferences</div><div class="sec-line"></div></div>
+  <div class="card"><div class="ch"><div><div class="ct">Deputy Secretary-General – PozMUN 2027</div><div class="cr">Leadership · Conference Organization</div></div><div class="cd">Apr 2026–Jan 2027</div></div><p class="cp">Co-managed logistics, program development, and multi-committee coordination. Led a team of organizers, handled task allocation and milestone delivery, coordinated participant recruitment and stakeholder engagement.</p></div>
+  <div class="card"><div class="ch"><div><div class="ct">Organizer – TEDxIILOPoznań (7th Edition)</div><div class="cr">Event Organization · Communications</div></div><div class="cd">Jan–Jun 2026</div></div><p class="cp">Coordinated speaker communication and supported logistics and promotion for a student TEDx conference in Poznań.</p></div>
+  <div class="card"><div class="ch"><div><div class="ct">Euroscola – European Parliament, Strasbourg</div><div class="cr">EU Decision-Making Simulation</div></div><div class="cd">Mar 2026</div></div><p class="cp">Participated in a EU parliamentary simulation for high school students hosted at the European Parliament in Strasbourg.</p></div>
+  <div class="card"><div class="ch"><div><div class="ct">Under Secretary-General for HR – PozMUN 2026</div><div class="cr">Human Resources · Operations</div></div><div class="cd">May 2025–Jan 2026</div></div><p class="cp">Led recruitment, training, and coordination of staff and volunteers. Managed internal communication and organizational operations.</p><a class="cl" href="https://mymun.com/conferences/pozmun-2026" target="_blank">PozMUN 2026 →</a></div>
+  <div class="card"><div class="ch"><div><div class="ct">Impact'25 &amp; Impact'26 – Economic &amp; Technology Summit</div><div class="cr">Operations Support</div></div><div class="cd">May 2025 &amp; 2026</div></div><p class="cp">Supported operations at Central and Eastern Europe's leading economic and technology conference two years in a row.</p><a class="cl" href="https://impactcee.com/pl/start/" target="_blank">impactcee.com →</a></div>
+  <div class="card"><div class="ch"><div><div class="ct">MUN Delegate – RaszMUN, KatMUN, PozMUN</div><div class="cr">Delegate · Volunteer</div></div><div class="cd">2024–2025</div></div><p class="cp">Represented countries across EU, UNDP, and other committees. Earned Best Speaker Award at RaszMUN 2025.</p></div>
+  <div class="sec"><div class="sec-label">Projects</div><div class="sec-line"></div></div>
+  <div class="card"><div class="ch"><div><div class="ct">Reset Your Head – Freed from Theory Olympiad</div><div class="cr">Project Leader</div></div><div class="cd">2024–2025</div></div><p class="cp">Designed and led a student initiative promoting mental health awareness and stress management. Coordinated a team and delivered measurable social impact.</p></div>
+  <div class="sec"><div class="sec-label">Professional Exposure</div><div class="sec-line"></div></div>
+  <div class="card"><div class="ch"><div><div class="ct">Job Shadowing – LuxMed Poznań</div><div class="cr">Private Healthcare</div></div><div class="cd">Mar 2025</div></div><p class="cp">Observed daily operations in a private healthcare setting, including patient flow and clinical coordination.</p></div>
+  <div class="sec"><div class="sec-label">Community Service</div><div class="sec-line"></div></div>
+  <div class="card"><div class="ch"><div><div class="ct">Michałek Tarachowicz Panda Team Foundation</div><div class="cr">Long-term Volunteer</div></div><div class="cd">2025–2027</div></div><p class="cp">Supporting children and families affected by cancer. Participated in Panda Claus — delivering personalized gifts to seriously ill children.</p></div>
+  <div class="card"><div class="ch"><div><div class="ct">Major Charity &amp; Community Events</div><div class="cr">Volunteer</div></div><div class="cd">2023–2024</div></div><p class="cp">Wings for Life World Run · Poznań Marathon · Poznań Half Marathon · Polish Orchestra of Christmas Charity Finale</p></div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="page">
+  <div class="pg-header"><div class="pg-title">Skills &amp; Awards</div><div class="pg-sub">Competencies, languages, honors</div></div>
+  <div class="sec"><div class="sec-label">Core Skills</div><div class="sec-line"></div></div>
+  <div class="sg"><div class="sgt">Leadership &amp; Communication</div><div class="st"><span class="stag">Public speaking</span><span class="stag">Debate (MUN)</span><span class="stag">Team coordination</span><span class="stag">Stakeholder management</span><span class="stag">Conflict resolution</span></div></div>
+  <div class="sg"><div class="sgt">Organization &amp; Management</div><div class="st"><span class="stag">Event planning</span><span class="stag">Volunteer recruitment</span><span class="stag">Project management</span><span class="stag">Logistics</span><span class="stag">HR coordination</span></div></div>
+  <div class="sg"><div class="sgt">Academic &amp; Analytical</div><div class="st"><span class="stag">Economic analysis</span><span class="stag">Scientific reasoning</span><span class="stag">Research &amp; synthesis</span><span class="stag">Strategic thinking</span></div></div>
+  <div class="sec"><div class="sec-label">Languages</div><div class="sec-line"></div></div>
+  <div class="card">
+    <div class="lr"><div class="ln">Polish</div><div class="ll">Native</div><div class="ld"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+    <div class="lr"><div class="ln">English</div><div class="ll">C1/C2 – Cambridge FCE Grade A · IB English A SL</div><div class="ld"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+    <div class="lr"><div class="ln">French</div><div class="ll">Basic – IB ab initio</div><div class="ld"><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+  </div>
+  <div class="sec"><div class="sec-label">Awards &amp; Honors</div><div class="sec-line"></div></div>
+  <div class="card">
+    <div class="ai"><div class="med gld">1st</div><div><div class="at">Points Scored, U17M Junior League (Wielkopolska Region)</div><div class="ay">2026</div></div></div>
+    <div class="ai"><div class="med brz">3rd</div><div><div class="at">Points Scored, U17M Junior League (Wielkopolska &amp; Zachodniopomorskie)</div><div class="ay">2026</div></div></div>
+    <div class="ai"><div class="med gld">★</div><div><div class="at">Best Speaker Award – EU Committee, RaszMUN</div><div class="ay">2025</div></div></div>
+    <div class="ai"><div class="med gld">MVP</div><div><div class="at">MVP &amp; 1st Team Selection – Basketball Poznań Game</div><div class="ay">2025</div></div></div>
+    <div class="ai"><div class="med slv">2nd</div><div><div class="at">2nd Team – U16M Junior League (Wielkopolska)</div><div class="ay">2025</div></div></div>
+    <div class="ai"><div class="med brz">3rd</div><div><div class="at">Strategic Games Competition, Poznań University of Economics</div><div class="ay">2025</div></div></div>
+    <div class="ai"><div class="med slv">2nd</div><div><div class="at">2nd Team – Prague Basketball Games</div><div class="ay">2023</div></div></div>
+  </div>
+</div>
+
+<!-- ATHLETICS -->
+<div id="athletics" class="page">
+  <div class="pg-header"><div class="pg-title">Athletics</div><div class="pg-sub">Competitive basketball since 2018</div></div>
+  <div class="bbx"><div class="bbx-icon">🏀</div><div><h3>Basket Team Suchy Las</h3><p>Competitive player · regional &amp; international tournaments · 2018–present</p></div></div>
+  <p class="prose">Basketball has been a constant in my life since 2018. Competing in U16 and U17 junior leagues, I've developed not just as an athlete but as a team player — learning to perform under pressure, lead on the court, and bounce back from setbacks. The discipline built through sport carries over directly into everything I do academically and professionally.</p>
+  <div class="sec"><div class="sec-label">Career Highlights</div><div class="sec-line"></div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">1st</div><div class="stat-l">Points U17M Wielkopolska 2026</div></div>
+    <div class="stat"><div class="stat-n">3rd</div><div class="stat-l">Points U17M two-region 2026</div></div>
+    <div class="stat"><div class="stat-n">MVP</div><div class="stat-l">Poznań Game 2025</div></div>
+    <div class="stat"><div class="stat-n">2nd</div><div class="stat-l">Team U16M Wielkopolska 2025</div></div>
+  </div>
+  <div class="sec"><div class="sec-label">Tournament Experience</div><div class="sec-line"></div></div>
+  <div class="card"><p class="cp" style="line-height:2.1">U17M Junior League – Wielkopolska Region (top scorer) · 2025/26<br>U17M Junior League – Wielkopolska &amp; Zachodniopomorskie · 2025/26<br>Basketball Poznań Game – MVP &amp; 1st Team · 2025<br>U16M Junior League – Wielkopolska (2nd Team) · 2024/25<br>Prague Basketball Games – 2nd Team · 2023<br>Competitive regional &amp; international tournaments · 2018–present</p></div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+  <div class="pg-header"><div class="pg-title">Contact</div><div class="pg-sub">Get in touch for admissions or collaboration</div></div>
+  <div class="ccard">
+    <div class="crow"><div class="cico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg></div><div><div class="clb">Email</div><div class="clv">leon.jechorek@gmail.com</div></div></div>
+    <div class="crow"><div class="cico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.85 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="clb">Phone</div><div class="clv">+48 889 831 503</div></div></div>
+    <div class="crow"><div class="cico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="clb">Location</div><div class="clv">Poznań, Poland</div></div></div>
+  </div>
+  <p class="prose" style="margin-top:22px">Open to university admissions inquiries, collaboration opportunities, or questions about my work in MUN, student leadership, or athletics.</p>
+</div>
+
+</main>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
